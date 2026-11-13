@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-11-05",
+  "actualizado": "2026-11-12",
   "registros": {
     "XVQMCWYM": {
       "folio": "GO-RC-2026-001",
@@ -123,6 +123,20 @@
       "programa": "ABCD de la Defensa Penal-Fiscal 2026, séptima generación",
       "modalidad": "Diplomado en línea",
       "fecha": "2026-10-26",
+      "lugar": "Ciudad de México",
+      "emisor": "Grupo Olguín Bufete Jurídico Fiscal, S.C.",
+      "firma": "Dr. Marco Antonio Olguín Martínez, Director General de Grupo Olguín Bufete Jurídico Fiscal, S.C., y Coordinador General del Diplomado"
+    },
+    "VZGVHTS6": {
+      "folio": "GO-RC-2026-010",
+      "estado": "valido",
+      "documento": "Reconocimiento",
+      "nombre": "Juez en retiro Arturo E. Guadarrama González",
+      "calidad": "Ponente",
+      "tema": "Etapa intermedia en el proceso penal acusatorio. Teoría del caso, estrategia probatoria y preparación para el éxito del juicio",
+      "programa": "ABCD de la Defensa Penal-Fiscal 2026, séptima generación",
+      "modalidad": "Diplomado en línea",
+      "fecha": "2026-11-12",
       "lugar": "Ciudad de México",
       "emisor": "Grupo Olguín Bufete Jurídico Fiscal, S.C.",
       "firma": "Dr. Marco Antonio Olguín Martínez, Director General de Grupo Olguín Bufete Jurídico Fiscal, S.C., y Coordinador General del Diplomado"
