@@ -159,7 +159,7 @@
   book.addEventListener('click', e => { const r = book.getBoundingClientRect(); turn(e.clientX - r.left > r.width / 2 ? 1 : -1); });
   // música
   const mus = document.getElementById('mus'); let on = true;
-  function fadeTo(v) { const s = aud.volume, t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 1500); aud.volume = s + (v - s) * k; if (k < 1) requestAnimationFrame(f); else if (!v) aud.pause(); })(t0); }
+  function fadeTo(v) { const s = aud.volume, t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 1500); aud.volume = Math.max(0, Math.min(1, s + (v - s) * k)); if (k < 1) requestAnimationFrame(f); else if (!v) aud.pause(); })(t0); }
   mus.onclick = () => { on = !on; mus.innerHTML = on ? '♪<span class="lg"> Música</span>' : '♪<span class="lg"> Sin música</span>'; mus.style.opacity = on ? 1 : .55; if (on) { aud.play(); fadeTo(.7); } else fadeTo(0); };
   document.getElementById('open').onclick = () => {
     aud.volume = 0; aud.play().catch(() => {}); fadeTo(.7);
@@ -175,8 +175,7 @@
   // compartir
   const URL_R = 'https://grupoolguin.github.io/siete/';
   const TXT = 'SIETE · 7 años · 7 generaciones. Revista conmemorativa del Diplomado El ABCD de la Defensa Penal-Fiscal · Grupo Olguín';
-  const wa = () => { location.href = 'https://wa.me/?text=' + encodeURIComponent(TXT + '
-' + URL_R); };
+  const wa = () => { location.href = 'https://wa.me/?text=' + encodeURIComponent(TXT + ' ' + URL_R); };
   document.getElementById('sh').onclick = () => {
     if (navigator.share) navigator.share({ title: 'SIETE', text: TXT, url: URL_R }).catch(() => {}); else wa(); };
   document.getElementById('shw').onclick = e => { e.preventDefault(); e.stopPropagation(); wa(); };
