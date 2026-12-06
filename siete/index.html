@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SIETE · 7 años · 7 generaciones · El ABCD de la Defensa Penal-Fiscal</title>
+<meta name="description" content="Revista conmemorativa del Diplomado El ABCD de la Defensa Penal-Fiscal, 2020-2026. Grupo Olguín.">
+<meta property="og:title" content="SIETE · 7 años · 7 generaciones">
+<meta property="og:description" content="Revista conmemorativa del Diplomado El ABCD de la Defensa Penal-Fiscal · Grupo Olguín">
+<meta property="og:image" content="https://grupoolguin.github.io/siete/hojas/01.jpg">
+<meta name="theme-color" content="#0c2f2b">
+<style>
+  :root { --gold:#e0be6e; --gold2:#b8862b; --bg:#0c2f2b; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; background:radial-gradient(ellipse at center,#14463f 0%,#0a2724 70%,#061a18 100%); color:#f3eedf;
+    font-family:"Century Gothic","Segoe UI",system-ui,sans-serif; overflow:hidden; user-select:none; }
+  #stage { position:absolute; inset:0 0 64px 0; display:flex; align-items:center; justify-content:center; perspective:2600px; }
+  #book { position:relative; filter:drop-shadow(0 18px 40px rgba(0,0,0,.55)); transition:transform .5s ease; }
+  .slot,.leaf { position:absolute; top:0; height:100%; }
+  .slot img,.face img { width:100%; height:100%; display:block; object-fit:cover; }
+  .slot.empty { background:transparent; }
+  .leaf { transform-style:preserve-3d; z-index:5; }
+  .face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; overflow:hidden; }
+  .face.back { transform:rotateY(180deg); }
+  .face::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .45s; }
+  .turning .face.front::after { background:linear-gradient(90deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35)); opacity:1; }
+  .turning .face.back::after { background:linear-gradient(270deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35)); opacity:1; }
+  #gutter { position:absolute; top:0; bottom:0; width:28px; margin-left:-14px; pointer-events:none; z-index:4;
+    background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.28) 50%,rgba(0,0,0,0)); }
+  .nav { position:absolute; top:50%; transform:translateY(-50%); width:56px; height:56px; border-radius:50%; border:1.5px solid var(--gold);
+    background:rgba(8,32,29,.7); color:var(--gold); font-size:30px; line-height:52px; text-align:center; cursor:pointer; z-index:20; }
+  .nav:hover { background:rgba(224,190,110,.18); }
+  #prev { left:14px; } #next { right:14px; }
+  #bar { position:absolute; left:0; right:0; bottom:0; height:64px; display:flex; align-items:center; justify-content:center; gap:18px;
+    background:linear-gradient(0deg,rgba(4,18,16,.9),rgba(4,18,16,0)); }
+  #bar button { background:none; border:1px solid rgba(224,190,110,.6); color:var(--gold); border-radius:22px; padding:8px 16px;
+    font:inherit; font-size:14px; letter-spacing:.06em; cursor:pointer; }
+  #count { color:var(--gold); font-size:14px; letter-spacing:.18em; min-width:120px; text-align:center; }
+  #cover { position:fixed; inset:0; z-index:50; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
+    background:rgba(6,26,24,.82); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); text-align:center; padding:24px; transition:opacity .8s; }
+  #cover img { height:min(52vh,520px); box-shadow:0 18px 50px rgba(0,0,0,.6); border:1px solid rgba(224,190,110,.4); }
+  #cover .k { color:var(--gold2); letter-spacing:.35em; font-size:13px; font-weight:bold; }
+  #cover h1 { margin:0; font-family:Georgia,serif; font-weight:normal; font-size:clamp(24px,4.4vw,40px); }
+  #cover h1 b { color:var(--gold); letter-spacing:.3em; font-weight:normal; }
+  #open { background:linear-gradient(180deg,#e8c478,#b8862b); color:#10231f; border:none; border-radius:30px; padding:14px 30px;
+    font:inherit; font-weight:bold; font-size:17px; letter-spacing:.08em; cursor:pointer; box-shadow:0 6px 22px rgba(184,134,43,.45); }
+  #cover small { color:#b9c7c2; font-size:12px; }
+  #hint { position:absolute; bottom:72px; left:0; right:0; text-align:center; color:rgba(224,190,110,.75); font-size:13px; letter-spacing:.1em;
+    transition:opacity 1s; pointer-events:none; }
+  @media (max-width:820px) { .nav { width:42px; height:42px; line-height:38px; font-size:24px; } #prev{left:4px} #next{right:4px}
+    #bar { gap:10px } #bar button { padding:7px 11px; font-size:13px } #count { min-width:90px; letter-spacing:.1em } }
+  #zoom { position:fixed; inset:0; z-index:60; background:#061a18; overflow:auto; display:none; -webkit-overflow-scrolling:touch; }
+  #zoom img { display:block; width:max(100vw, 760px); max-width:1400px; margin:0 auto; }
+  #zx { position:fixed; top:12px; right:12px; background:rgba(6,26,24,.9); border:1px solid var(--gold); color:var(--gold);
+    border-radius:20px; padding:8px 14px; font-size:14px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="book"><div class="slot" id="L"></div><div class="slot" id="R"></div><div id="gutter"></div></div></div>
+<div class="nav" id="prev" aria-label="Hoja anterior">‹</div>
+<div class="nav" id="next" aria-label="Hoja siguiente">›</div>
+<div id="hint">Toque las flechas o deslice para pasar la hoja</div>
+<div id="bar">
+  <button id="mus" aria-label="Música">♪ Música</button>
+  <span id="count">1 / 21</span>
+  <button id="zm">🔍 Ampliar</button>
+  <button id="fs">⛶</button>
+</div>
+<div id="cover">
+  <div class="k">GRUPO OLGUÍN · EL GLADIADOR FISCAL DE MÉXICO</div>
+  <img src="hojas/01.jpg" alt="Portada de la revista">
+  <h1><b>SIETE</b><br>7 años · 7 generaciones</h1>
+  <button id="open">ABRIR LA REVISTA ♪</button>
+  <small>Con música · se recomienda subir el volumen</small>
+</div>
+<div id="zoom"><img id="zimg" alt=""><div id="zx">✕ Cerrar</div></div>
+<audio id="aud" src="musica.mp3" loop preload="auto"></audio>
+<script>
+(() => {
+  const N = 21, AR = 1224 / 1584, src = i => `hojas/${String(i).padStart(2, '0')}.jpg`;
+  for (let i = 1; i <= N; i++) { const im = new Image(); im.src = src(i); }
+  const book = document.getElementById('book'), L = document.getElementById('L'), R = document.getElementById('R'),
+        gut = document.getElementById('gutter'), count = document.getElementById('count'), aud = document.getElementById('aud');
+  const zoom = document.getElementById('zoom');
+  let spread = false, pos = 1, busy = false, pw = 0, ph = 0;
+  // pos = página de la derecha (modo revista) o página visible (modo una hoja)
+  const views = () => spread ? [[0, 1]].concat(Array.from({ length: 10 }, (_, k) => [2 * k + 2, 2 * k + 3])) : Array.from({ length: N }, (_, k) => [0, k + 1]);
+  let vi = 0;
+  const img = n => n ? `<img src="${src(n)}" alt="Hoja ${n}" draggable="false">` : '';
+  function layout() {
+    const W = innerWidth, H = innerHeight - 64 - 24, wide = W > 900 && W / H > 1.15;
+    const cur = views()[vi]; const page = cur[1] || cur[0];
+    spread = wide; const vs = views();
+    vi = Math.max(0, vs.findIndex(v => v[0] === page || v[1] === page));
+    const cols = spread ? 2 : 1, padX = spread ? 140 : 60;
+    ph = Math.min(H, (W - padX) / cols / AR); pw = ph * AR;
+    book.style.width = cols * pw + 'px'; book.style.height = ph + 'px';
+    if (spread) { L.style.left = 0; L.style.width = pw + 'px'; R.style.left = pw + 'px'; R.style.width = pw + 'px'; gut.style.display = 'block'; gut.style.left = pw + 'px'; }
+    else { L.style.display = 'none'; R.style.left = 0; R.style.width = pw + 'px'; gut.style.display = 'none'; }
+    L.style.display = spread ? 'block' : 'none';
+    render();
+  }
+  function render() {
+    const [a, b] = views()[vi];
+    L.innerHTML = img(a); R.innerHTML = img(b);
+    L.className = 'slot' + (a ? '' : ' empty');
+    // la portada sola se centra
+    book.style.transform = spread && vi === 0 ? `translateX(${-pw / 2}px)` : spread && vi === views().length - 1 && !b ? `translateX(${pw / 2}px)` : 'none';
+    const vs = views(); const shown = [a, b].filter(Boolean);
+    count.textContent = (shown.length > 1 ? shown.join('-') : shown[0]) + ' / ' + N;
+    document.getElementById('prev').style.visibility = vi > 0 ? 'visible' : 'hidden';
+    document.getElementById('next').style.visibility = vi < vs.length - 1 ? 'visible' : 'hidden';
+  }
+  function leaf(front, back, left, origin) {
+    const el = document.createElement('div'); el.className = 'leaf';
+    el.style.left = left + 'px'; el.style.width = pw + 'px'; el.style.transformOrigin = origin;
+    el.innerHTML = `<div class="face front">${img(front)}</div><div class="face back">${img(back)}</div>`;
+    book.appendChild(el); return el;
+  }
+  function turn(dir) {
+    if (zoom.style.display === 'block') return;
+    const vs = views(); if (busy || vi + dir < 0 || vi + dir >= vs.length) return;
+    busy = true; hideHint();
+    const [a, b] = vs[vi], [c, d] = vs[vi + dir];
+    let el, end;
+    if (spread) {
+      if (dir > 0) { el = leaf(b, c, pw, 'left center'); L.innerHTML = img(a); R.innerHTML = img(d); end = 'rotateY(-180deg)'; }
+      else { el = leaf(a, d, 0, 'right center'); L.innerHTML = img(c); R.innerHTML = img(b); end = 'rotateY(180deg)'; }
+      // centrar la portada al abrir y al cerrar
+      const goingCover = vi + dir === 0;
+      book.style.transform = goingCover ? `translateX(${-pw / 2}px)` : 'none';
+    } else {
+      if (dir > 0) { el = leaf(b, 0, 0, 'left center'); R.innerHTML = img(d); end = 'rotateY(-100deg)'; }
+      else { el = leaf(d, 0, 0, 'left center'); el.style.transform = 'rotateY(-100deg)'; el.style.opacity = 0; end = 'rotateY(0deg)'; }
+    }
+    el.classList.add('turning');
+    el.getBoundingClientRect();
+    el.style.transition = 'transform .9s cubic-bezier(.45,.05,.3,1), opacity .9s';
+    el.style.transform = end;
+    if (!spread) el.style.opacity = dir > 0 ? 0 : 1;
+    setTimeout(() => { vi += dir; el.remove(); render(); busy = false; }, 920);
+  }
+  document.getElementById('next').onclick = () => turn(1);
+  document.getElementById('prev').onclick = () => turn(-1);
+  addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
+  let x0 = null, y0 = null;
+  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) turn(dx < 0 ? 1 : -1); x0 = null; }, { passive: true });
+  book.addEventListener('click', e => { const r = book.getBoundingClientRect(); turn(e.clientX - r.left > r.width / 2 ? 1 : -1); });
+  // música
+  const mus = document.getElementById('mus'); let on = true;
+  function fadeTo(v) { const s = aud.volume, t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 1500); aud.volume = s + (v - s) * k; if (k < 1) requestAnimationFrame(f); else if (!v) aud.pause(); })(t0); }
+  mus.onclick = () => { on = !on; mus.textContent = on ? '♪ Música' : '♪ Sin música'; mus.style.opacity = on ? 1 : .55; if (on) { aud.play(); fadeTo(.7); } else fadeTo(0); };
+  document.getElementById('open').onclick = () => {
+    aud.volume = 0; aud.play().catch(() => {}); fadeTo(.7);
+    const c = document.getElementById('cover'); c.style.opacity = 0; setTimeout(() => c.remove(), 800);
+    setTimeout(hideHint, 6000);
+  };
+  function hideHint() { document.getElementById('hint').style.opacity = 0; }
+  document.getElementById('fs').onclick = () => { const d = document.documentElement;
+    if (!document.fullscreenElement) (d.requestFullscreen || d.webkitRequestFullscreen || (() => {})).call(d); else document.exitFullscreen(); };
+  function openZoom(n) { document.getElementById('zimg').src = src(n); zoom.style.display = 'block'; zoom.scrollTop = 0; }
+  document.getElementById('zm').onclick = () => { const [a, b] = views()[vi]; openZoom(b || a); };
+  document.getElementById('zx').onclick = () => { zoom.style.display = 'none'; };
+  addEventListener('resize', layout);
+  layout();
+})();
+</script>
+</body>
+</html>
