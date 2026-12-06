@@ -7,7 +7,13 @@
 <meta name="description" content="Revista conmemorativa del Diplomado El ABCD de la Defensa Penal-Fiscal, 2020-2026. Grupo Olguín.">
 <meta property="og:title" content="SIETE · 7 años · 7 generaciones">
 <meta property="og:description" content="Revista conmemorativa del Diplomado El ABCD de la Defensa Penal-Fiscal · Grupo Olguín">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://grupoolguin.github.io/siete/">
+<meta property="og:site_name" content="Grupo Olguín">
 <meta property="og:image" content="https://grupoolguin.github.io/siete/hojas/01.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1224">
+<meta property="og:image:height" content="1584">
 <meta name="theme-color" content="#0c2f2b">
 <style>
   :root { --gold:#e0be6e; --gold2:#b8862b; --bg:#0c2f2b; }
@@ -49,6 +55,7 @@
     transition:opacity 1s; pointer-events:none; }
   @media (max-width:820px) { .nav { width:42px; height:42px; line-height:38px; font-size:24px; } #prev{left:4px} #next{right:4px}
     #bar { gap:10px } #bar button { padding:7px 11px; font-size:13px } #count { min-width:90px; letter-spacing:.1em } }
+  @media (max-width:520px) { #bar { gap:6px } #bar button { padding:7px 9px; font-size:12px } #count { min-width:52px; font-size:12px; letter-spacing:0 } .lg { display:none } }
   #zoom { position:fixed; inset:0; z-index:60; background:#061a18; overflow:auto; display:none; -webkit-overflow-scrolling:touch; }
   #zoom img { display:block; width:max(100vw, 760px); max-width:1400px; margin:0 auto; }
   #zx { position:fixed; top:12px; right:12px; background:rgba(6,26,24,.9); border:1px solid var(--gold); color:var(--gold);
@@ -61,10 +68,11 @@
 <div class="nav" id="next" aria-label="Hoja siguiente">›</div>
 <div id="hint">Toque las flechas o deslice para pasar la hoja</div>
 <div id="bar">
-  <button id="mus" aria-label="Música">♪ Música</button>
+  <button id="mus" aria-label="Música">♪<span class="lg"> Música</span></button>
   <span id="count">1 / 21</span>
-  <button id="zm">🔍 Ampliar</button>
+  <button id="zm">🔍<span class="lg"> Ampliar</span></button>
   <button id="fs">⛶</button>
+  <button id="sh" aria-label="Compartir">📤 Compartir</button>
 </div>
 <div id="cover">
   <div class="k">GRUPO OLGUÍN · EL GLADIADOR FISCAL DE MÉXICO</div>
@@ -72,6 +80,7 @@
   <h1><b>SIETE</b><br>7 años · 7 generaciones</h1>
   <button id="open">ABRIR LA REVISTA ♪</button>
   <small>Con música · se recomienda subir el volumen</small>
+  <a id="shw" href="#" style="margin-top:12px;color:#e0be6e;font-size:14px;text-decoration:underline">📤 Compartir por WhatsApp</a>
 </div>
 <div id="zoom"><img id="zimg" alt=""><div id="zx">✕ Cerrar</div></div>
 <audio id="aud" src="musica.mp3" loop preload="auto"></audio>
@@ -151,7 +160,7 @@
   // música
   const mus = document.getElementById('mus'); let on = true;
   function fadeTo(v) { const s = aud.volume, t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 1500); aud.volume = s + (v - s) * k; if (k < 1) requestAnimationFrame(f); else if (!v) aud.pause(); })(t0); }
-  mus.onclick = () => { on = !on; mus.textContent = on ? '♪ Música' : '♪ Sin música'; mus.style.opacity = on ? 1 : .55; if (on) { aud.play(); fadeTo(.7); } else fadeTo(0); };
+  mus.onclick = () => { on = !on; mus.innerHTML = on ? '♪<span class="lg"> Música</span>' : '♪<span class="lg"> Sin música</span>'; mus.style.opacity = on ? 1 : .55; if (on) { aud.play(); fadeTo(.7); } else fadeTo(0); };
   document.getElementById('open').onclick = () => {
     aud.volume = 0; aud.play().catch(() => {}); fadeTo(.7);
     const c = document.getElementById('cover'); c.style.opacity = 0; setTimeout(() => c.remove(), 800);
@@ -163,6 +172,14 @@
   function openZoom(n) { document.getElementById('zimg').src = src(n); zoom.style.display = 'block'; zoom.scrollTop = 0; }
   document.getElementById('zm').onclick = () => { const [a, b] = views()[vi]; openZoom(b || a); };
   document.getElementById('zx').onclick = () => { zoom.style.display = 'none'; };
+  // compartir
+  const URL_R = 'https://grupoolguin.github.io/siete/';
+  const TXT = 'SIETE · 7 años · 7 generaciones. Revista conmemorativa del Diplomado El ABCD de la Defensa Penal-Fiscal · Grupo Olguín';
+  const wa = () => { location.href = 'https://wa.me/?text=' + encodeURIComponent(TXT + '
+' + URL_R); };
+  document.getElementById('sh').onclick = () => {
+    if (navigator.share) navigator.share({ title: 'SIETE', text: TXT, url: URL_R }).catch(() => {}); else wa(); };
+  document.getElementById('shw').onclick = e => { e.preventDefault(); e.stopPropagation(); wa(); };
   addEventListener('resize', layout);
   layout();
 })();
