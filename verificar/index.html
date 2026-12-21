@@ -95,6 +95,9 @@ async function verificar(codigo){
     fila("Modalidad",d.modalidad)+
     fila("Fecha",fecha(d.fecha))+
     (d.lugar?fila("Lugar",d.lugar):"")+
+    (d.horas?fila("Duración",d.horas+" horas"):"")+
+    (d.puntos?fila("Puntos NDPC",d.puntos+" puntos"):"")+
+    (d.capacitadora?fila("Capacitadora",d.capacitadora):"")+
     fila("Emisor",d.emisor)+
     fila("Firma",d.firma)+
   '</dl>');
